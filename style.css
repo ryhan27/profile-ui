@@ -1,0 +1,189 @@
+/* =========================================
+   1. RESET & BASIC SETUP
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* BACKGROUND FULL SCREEN */
+body {
+    background-color: #111; 
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    
+    /* Background berubah halus */
+    transition: background-image 1.5s ease-in-out; 
+    
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* =========================================
+   2. MAIN CONTAINER
+   ========================================= */
+.container {
+    width: 95%; 
+    max-width: 1300px; 
+    height: 90vh; 
+    padding: 20px; 
+    
+    display: flex;
+    flex-direction: column; 
+    /* INI KUNCINYA: Dorong galeri mentok ke paling bawah */
+    justify-content: flex-end; 
+    
+    position: relative;
+}
+
+/* =========================================
+   3. TEKS NAMA (Supaya Aman di Atas)
+   ========================================= */
+.character-name {
+    position: absolute;
+    top: 5%;      /* Nempel di atas */
+    left: 5%;     
+    z-index: 0;   /* Di belakang layar */
+    pointer-events: none; 
+
+    font-size: 5rem; 
+    font-weight: 800;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    font-style: italic;
+    text-shadow: 2px 2px 15px rgba(0,0,0,0.7);
+    opacity: 0; 
+}
+
+/* Animasi Fade In + Naik ke atas */
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(30px) skewX(-10deg);
+        filter: blur(10px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) skewX(0);
+        filter: blur(0);
+    }
+}
+
+/* Class ini dipanggil lewat JavaScript */
+.animate-text {
+    animation: fadeInUp 0.6s ease-out forwards;
+}
+
+/* =========================================
+   4. BARIS GALERI FOTO
+   ========================================= */
+.row-gallery {
+    /* --- PAKSA KE SAMPING --- */
+    display: flex !important;        /* Tanda seru (!) biar gak bisa diganggu gugat */
+    flex-direction: row !important;  /* Wajib Baris (Samping) */
+    flex-wrap: nowrap !important;    /* Dilarang turun baris */
+    justify-content: flex-start;
+    align-items: center;             /* Item di tengah secara vertikal */
+    
+    overflow-x: auto; 
+    overflow-y: hidden;
+    
+    gap: 20px;
+    width: 100%;
+    height: auto;
+    
+    /* Padding agar item tengah pas */
+    padding: 20px calc(50% - 100px) 40px calc(50% - 100px);
+    
+    position: relative;
+    z-index: 10; /* Galeri di atas teks */
+    
+    scroll-snap-type: none; 
+    scroll-behavior: auto; 
+}
+
+/* Sembunyikan Scrollbar */
+.row-gallery::-webkit-scrollbar { display: none; }
+.row-gallery { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* =========================================
+   5. STYLE KARTU
+   ========================================= */
+.card {
+    background-color: rgba(255, 255, 255, 0.9); 
+    border-radius: 25px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    overflow: hidden;
+}
+
+/* KHUSUS KARTU GAMBAR */
+.image-card {
+    flex: 0 0 auto; /* Jangan mengecil */
+    width: 200px; 
+    height: 150px;
+    padding: 0;
+    cursor: pointer; 
+    
+    /* Transisi Halus */
+    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), 
+                opacity 0.5s ease, 
+                box-shadow 0.5s ease;
+    
+    opacity: 0.5; /* Gambar tidak aktif agak transparan */
+    transform: scale(0.9);
+}
+
+.card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 25px; 
+    pointer-events: none; /* Mencegah drag gambar */
+}
+
+/* =========================================
+   6. STATE AKTIF (SAAT DIPILIH)
+   ========================================= */
+.image-card:hover,
+.image-card.active {
+    transform: scale(1.3) translateY(-20px); /* Zoom lebih besar */
+    opacity: 1; 
+    z-index: 10; 
+    border: 3px solid white; /* List putih biar mewah */
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5); 
+}
+
+/* =========================================
+   7. RESPONSIF (UNTUK HP)
+   ========================================= */
+@media (max-width: 768px) {
+    .character-name {
+        font-size: 2.5rem;
+        
+        /* UPDATE JUGA UNTUK HP BIAR GAK KETABRAK */
+        bottom: 45%; /* Naikkan juga untuk tampilan HP */
+        
+        left: 50%;
+        transform: translateX(-50%);
+        text-align: center;
+        width: 100%;
+        text-shadow: 1px 1px 5px rgba(0,0,0,0.8);
+    }
+    
+    .image-card {
+        width: 140px;
+        height: 100px;
+    }
+    
+    .row-gallery {
+        padding: 20px calc(50% - 70px) 40px calc(50% - 70px);
+    }
+}
